@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 80px 24px; }
+  header { text-align: center; margin-bottom: 100px; }
+  h1 {
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+  .tagline {
+    margin-top: 16px;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+  section { margin-bottom: 80px; }
+  h2 {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.6;
+  }
+  .service {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid #222;
+    font-size: 18px;
+    font-weight: 300;
+  }
+  .service:last-child { border-bottom: none; }
+  .price { font-weight: 400; }
+  .note {
+    margin-top: 40px;
+    font-size: 13px;
+    opacity: 0.5;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .book {
+    text-align: center;
+    margin-top: 60px;
+  }
+  .book a {
+    display: inline-block;
+    border: 1px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    padding: 18px 48px;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+  .book a:hover { background: #fff; color: #000; }
+  footer {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    opacity: 0.4;
+    margin-top: 120px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BARA</h1>
+      <p class="tagline">House Call & Event Barber</p>
+    </header>
+
+    <section>
+      <h2>Services</h2>
+      <div class="service">
+        <span>Haircut</span>
+        <span class="price">$125</span>
+      </div>
+      <div class="service">
+        <span>Hair + Beard</span>
+        <span class="price">$150</span>
+      </div>
+      <p class="note">Events & weddings — email for inquiry.<br>Full setup provided.<br>Travel free within 15 miles. $30 outside.</p>
+    </section>
+
+    <section>
+      <h2>Add-ons</h2>
+      <div class="service">
+        <span>Hot Towel</span>
+        <span class="price">$15</span>
+      </div>
+      <div class="service">
+        <span>Shoulder & Neck Massage</span>
+        <span class="price">$15</span>
+      </div>
+      <div class="service">
+        <span>Nose Wax</span>
+        <span class="price">$15</span>
+      </div>
+      <div class="service">
+        <span>Eyebrow Trim</span>
+        <span class="price">$15</span>
+      </div>
+      <p class="note">Travel free within 15 miles. $30 outside.</p>
+    </section>
+
+    <div class="book">
+      <a href="https://calendly.com/YOUR_LINK" target="_blank">Book</a>
+    </div>
+
+    <footer>Scottsdale · Paradise Valley</footer>
+  </div>
+</body>
+</html>
