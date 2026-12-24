@@ -1,39 +1,112 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "barastudios.co" }],
+      "has": [{ "type": "host", "value": "barastudios\\.co" }],
       "destination": "https://thebarahaus.com/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "barastudios.co" }],
+      "has": [{ "type": "host", "value": "barastudios\\.co" }],
       "destination": "https://thebarahaus.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "has": [{ "type": "host", "value": "barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/",
+      "has": [{ "type": "host", "value": "barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "has": [{ "type": "host", "value": "barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/services/",
+      "permanent": true
+    },
+    {
+      "source": "/info/",
+      "has": [{ "type": "host", "value": "barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/info/",
       "permanent": true
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "www.barastudios.co" }],
+      "has": [{ "type": "host", "value": "www\\.barastudios\\.co" }],
       "destination": "https://thebarahaus.com/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.barastudios.co" }],
+      "has": [{ "type": "host", "value": "www\\.barastudios\\.co" }],
       "destination": "https://thebarahaus.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "has": [{ "type": "host", "value": "www\\.barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/",
+      "has": [{ "type": "host", "value": "www\\.barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "has": [{ "type": "host", "value": "www\\.barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/services/",
+      "permanent": true
+    },
+    {
+      "source": "/info/",
+      "has": [{ "type": "host", "value": "www\\.barastudios\\.co" }],
+      "destination": "https://thebarahaus.com/info/",
       "permanent": true
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "bara-studios.vercel.app" }],
+      "has": [{ "type": "host", "value": "bara-studios\\.vercel\\.app" }],
       "destination": "https://thebarahaus.com/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "bara-studios.vercel.app" }],
+      "has": [{ "type": "host", "value": "bara-studios\\.vercel\\.app" }],
       "destination": "https://thebarahaus.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "has": [{ "type": "host", "value": "bara-studios\\.vercel\\.app" }],
+      "destination": "https://thebarahaus.com/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/",
+      "has": [{ "type": "host", "value": "bara-studios\\.vercel\\.app" }],
+      "destination": "https://thebarahaus.com/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "has": [{ "type": "host", "value": "bara-studios\\.vercel\\.app" }],
+      "destination": "https://thebarahaus.com/services/",
+      "permanent": true
+    },
+    {
+      "source": "/info/",
+      "has": [{ "type": "host", "value": "bara-studios\\.vercel\\.app" }],
+      "destination": "https://thebarahaus.com/info/",
       "permanent": true
     }
   ]
