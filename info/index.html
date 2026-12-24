@@ -163,11 +163,12 @@
     <section>
       <h2>Inquiries</h2>
       <p class="sent" id="sent">Thank you. Your message was sent.</p>
-      <form action="https://formsubmit.co/info@thebarahaus.com" method="POST">
-        <input type="hidden" name="_subject" value="New inquiry from thebarahaus.com">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://thebarahaus.com/info/?sent=1">
-        <input class="hidden" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="74e2b40b-d1bf-417e-976b-95289fa9e9b9">
+        <input type="hidden" name="subject" value="New inquiry from thebarahaus.com">
+        <input type="hidden" name="from_name" value="BARA HAUS">
+        <input type="hidden" name="redirect" value="https://thebarahaus.com/info/?sent=1">
+        <input class="hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
         <div>
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
