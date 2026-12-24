@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Info · BARA STUDIOS</title>
+<meta name="description" content="Introduction to BARA Studios by Joe Roslie. Every cut comes to you, with a full setup provided.">
+<link rel="canonical" href="https://barastudios.co/info/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 80px 24px; }
+  header { text-align: center; margin-bottom: 100px; }
+  h1 { line-height: 0; }
+  h1 a { display: inline-block; }
+  h1 img { width: min(150px, 44vw); height: auto; }
+  section { margin-bottom: 96px; }
+  h2 {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.6;
+  }
+  .about-more summary {
+    display: block;
+    cursor: pointer;
+    list-style: none;
+    font-size: 17px;
+    font-weight: 300;
+  }
+  .about-more summary::-webkit-details-marker { display: none; }
+  .about-more .name::after {
+    content: "+";
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 14px;
+    opacity: 0.5;
+    transition: transform 0.3s;
+  }
+  .about-more[open] .name::after { transform: rotate(45deg); }
+  .about-more .detail {
+    padding-top: 28px;
+  }
+  .about-more .detail h2 {
+    margin-bottom: 20px;
+  }
+  .about-more .detail p {
+    font-size: 17px;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .about-more .byline {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+  .about-close { margin-top: 4px; }
+  .about-close p { margin-bottom: 0; }
+  .signature {
+    display: block;
+    width: min(117px, 34vw);
+    height: auto;
+    margin: 0;
+    opacity: 0.92;
+  }
+  form { display: flex; flex-direction: column; gap: 28px; }
+  label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 10px;
+  }
+  input, textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 300;
+    padding: 8px 0;
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.3s;
+  }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus, textarea:focus { border-color: #fff; }
+  .hidden { display: none; }
+  button {
+    align-self: center;
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 18px 48px;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  button:hover { background: #fff; color: #000; }
+  .sent {
+    display: none;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    margin-bottom: 32px;
+  }
+  .sent.show { display: block; }
+  .note {
+    margin-top: 40px;
+    font-size: 13px;
+    opacity: 0.5;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><a href="/"><img src="/assets/bara-studios-white.png" alt="BARA STUDIOS" width="150" height="57"></a></h1>
+    </header>
+
+    <section class="about">
+      <h2>Introduction</h2>
+      <details class="about-more">
+        <summary><span class="name">Every cut comes to you. At home, at the office, or at your event, with a full setup provided.</span></summary>
+        <div class="detail">
+          <h2>About Joe</h2>
+          <p>I've always been a creative entrepreneur at heart. Designing clothing, cutting hair, building websites, making content, working in sales — it's who I've always been. I believe that it's a God given gift, and I should use it.</p>
+          <p>I love people. That's why I love cutting hair. The conversation. Making people feel confident and great about themselves. Seeing their reaction after an amazing cut. Building the relationship and, if I'm lucky, having a positive impact in their life.</p>
+          <p>This is only the beginning of BARA, more to come.</p>
+          <div class="about-close">
+            <p class="byline">BARA Studios - by Joe Roslie</p>
+            <img class="signature" src="/assets/joe-roslie-signature-chrome.png" alt="Joe Roslie" width="117" height="44">
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Inquiries</h2>
+      <p class="sent" id="sent">Thank you. Your message was sent.</p>
+      <form action="https://formsubmit.co/info@barastudios.co" method="POST">
+        <input type="hidden" name="_subject" value="New inquiry from barastudios.co">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://barastudios.co/info/?sent=1">
+        <input class="hidden" type="text" name="_honey" tabindex="-1" autocomplete="off">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit">Send</button>
+      </form>
+      <p class="note">Or email: <a href="mailto:info@barastudios.co">info@barastudios.co</a></p>
+    </section>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).has("sent")) {
+      document.getElementById("sent").classList.add("show");
+    }
+  </script>
+</body>
+</html>

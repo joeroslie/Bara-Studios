@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services · BARA STUDIOS</title>
+<meta name="description" content="House call and event barber. Haircut $125. Hair + Beard $150. Beard Trim $125. Full setup provided.">
+<link rel="canonical" href="https://barastudios.co/services/">
+<meta property="og:title" content="BARA STUDIOS · Services">
+<meta property="og:description" content="House call and event barber.">
+<meta property="og:url" content="https://barastudios.co/services/">
+<meta property="og:image" content="https://barastudios.co/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BARA STUDIOS · Services">
+<meta name="twitter:description" content="House call and event barber.">
+<meta name="twitter:image" content="https://barastudios.co/og.jpg">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 80px 24px; }
+  header { text-align: center; margin-bottom: 100px; }
+  h1 { line-height: 0; }
+  h1 a { display: inline-block; }
+  h1 img { width: min(150px, 44vw); height: auto; }
+  section { margin-bottom: 80px; }
+  h2 {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.6;
+  }
+  .service {
+    border-bottom: 1px solid #222;
+    font-size: 18px;
+    font-weight: 300;
+  }
+  .service:last-child { border-bottom: none; }
+  .service summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .service summary::-webkit-details-marker { display: none; }
+  .service .name::after {
+    content: "+";
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 14px;
+    opacity: 0.5;
+    transition: transform 0.3s;
+  }
+  .service[open] .name::after { transform: rotate(45deg); }
+  .service .detail {
+    padding: 0 0 22px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+  }
+  .price { font-weight: 400; }
+  .note.follow { margin-top: 12px; }
+  .note {
+    margin-top: 120px;
+    font-size: 13px;
+    opacity: 0.5;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .book {
+    text-align: center;
+    margin-top: 60px;
+  }
+  .book a {
+    display: inline-block;
+    border: 1px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    padding: 18px 48px;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+  .book a:hover { background: #fff; color: #000; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><a href="/"><img src="/assets/bara-studios-white.png" alt="BARA STUDIOS" width="150" height="57"></a></h1>    </header>
+
+    <section>
+      <h2>Services</h2>
+      <details class="service">
+        <summary><span class="name">Haircut</span><span class="price">$125</span></summary>
+        <p class="detail">Consultation, cut, and style. Finished with a razor. Full setup provided.</p>
+      </details>
+      <details class="service">
+        <summary><span class="name">Hair + Beard</span><span class="price">$150</span></summary>
+        <p class="detail">Consultation, cut, and style, plus beard trim, shape, and lineup. Finished with a razor. Full setup provided.</p>
+      </details>
+      <details class="service">
+        <summary><span class="name">Beard Trim</span><span class="price">$125</span></summary>
+        <p class="detail">Consultation, beard trim, shape, and lineup. Finished with a razor. Full setup provided.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Add-ons</h2>
+      <details class="service">
+        <summary><span class="name">Hot Towel</span><span class="price">$15</span></summary>
+        <p class="detail">Hot towel before the razor finish. A cold towel right after, if requested.</p>
+      </details>
+      <details class="service">
+        <summary><span class="name">Massage</span><span class="price">$15</span></summary>
+        <p class="detail">Scalp, neck, shoulders.</p>
+      </details>
+      <details class="service">
+        <summary><span class="name">Nose Wax</span><span class="price">$15</span></summary>
+        <p class="detail">Quick, clean nose hair removal.</p>
+      </details>
+    </section>
+
+    <div class="book">
+      <a href="https://calendly.com/joe-barastudios?background_color=000000&text_color=ffffff&primary_color=ffffff" target="_blank">Book</a>
+    </div>
+
+    <p class="note">House Call & Event Barber</p>
+    <p class="note follow">For events and other inquiries please email: <a href="mailto:info@barastudios.co">info@barastudios.co</a></p>
+  </div>
+</body>
+</html>
