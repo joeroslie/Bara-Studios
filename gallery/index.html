@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery · BARA STUDIOS</title>
+<meta name="description" content="Recent cuts by BARA STUDIOS.">
+<link rel="canonical" href="https://barastudios.co/gallery/">
+<link rel="icon" href="/favicon.png?v=chrome-b" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=chrome-b">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  header { text-align: center; padding: 80px 24px 0; }
+  h1 { line-height: 0; }
+  h1 a { display: inline-block; }
+  h1 img { width: min(150px, 44vw); height: auto; }
+
+  .label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+  }
+
+  .gallery {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 100px clamp(16px, 4vw, 56px) 160px;
+  }
+  .gallery-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: clamp(40px, 6vw, 88px);
+    padding-bottom: 14px;
+    border-bottom: 1px solid #222;
+    opacity: 0.55;
+  }
+  .band {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: clamp(12px, 2vw, 28px);
+    row-gap: 48px;
+    align-items: start;
+    margin-bottom: clamp(56px, 9vw, 140px);
+  }
+  .tile {
+    grid-column: var(--c) / span var(--s);
+    align-self: var(--a);
+    margin-top: calc(var(--y) * 1vw);
+  }
+  .tile button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0d0d0d;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s;
+  }
+  .tile button:hover img { transform: scale(1.02); opacity: 0.9; }
+  .tile button:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+  .tile figcaption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+  .js .tile {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .tile.in { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    .band {
+      grid-template-columns: repeat(6, 1fr);
+      row-gap: 40px;
+      margin-bottom: 40px;
+    }
+    .tile {
+      grid-column: var(--mc) / span var(--ms);
+      align-self: start;
+      margin-top: 0;
+    }
+    .tile figcaption { font-size: 9px; }
+  }
+
+  .lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: rgba(0, 0, 0, 0.97);
+    color: #fff;
+  }
+  .lightbox::backdrop { background: rgba(0, 0, 0, 0.9); }
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    animation: fade 0.35s ease;
+  }
+  .lb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px clamp(16px, 3vw, 32px);
+  }
+  .lb-bar span { opacity: 0.6; }
+  .lb-btn {
+    background: none;
+    border: 0;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    padding: 8px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .lb-btn:hover { opacity: 1; }
+  .lb-close { font-size: 22px; line-height: 1; font-weight: 300; }
+  .lb-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 40px);
+    min-height: 0;
+  }
+  .lb-frame {
+    width: min(84vw, calc((100vh - 150px) * 0.8));
+    width: min(84vw, calc((100svh - 150px) * 0.8));
+    aspect-ratio: 4 / 5;
+  }
+  .lb-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .lb-frame img.ready { opacity: 1; }
+  .lb-nav { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; }
+  .lb-foot { height: 56px; }
+  @keyframes fade { from { opacity: 0; } }
+
+  @media (max-width: 720px) {
+    .lb-nav { display: none; }
+    .lb-frame { width: min(94vw, calc((100svh - 150px) * 0.8)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .tile, .tile img, .lb-frame img { transition: none; }
+    .js .tile { opacity: 1; transform: none; }
+    .lightbox[open] { animation: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header>
+    <h1><a href="/"><img src="/assets/bara-studios-white.png" alt="BARA STUDIOS" width="150" height="57"></a></h1>
+  </header>
+
+  <main class="gallery" aria-label="Gallery">
+    <div class="gallery-head label"><span>BARA</span><span>STUDIOS</span></div>
+    <div class="band">
+      <figure class="tile l" style="--c:1;--s:5;--a:start;--y:0;--mc:1;--ms:6">
+        <button type="button" data-full="/assets/gallery/bara-01-full.jpg" aria-label="View photo 1"><img src="/assets/gallery/bara-01.jpg" alt="Haircut by BARA STUDIOS, photo 1" width="1400" height="1750" loading="lazy" decoding="async"></button>
+        <figcaption><span>01</span><span>BARA</span></figcaption>
+      </figure>
+      <figure class="tile s" style="--c:7;--s:2;--a:center;--y:6;--mc:4;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-02-full.jpg" aria-label="View photo 2"><img src="/assets/gallery/bara-02.jpg" alt="Haircut by BARA STUDIOS, photo 2" width="760" height="797" loading="lazy" decoding="async"></button>
+        <figcaption><span>02</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile s" style="--c:9;--s:2;--a:start;--y:0;--mc:1;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-03-full.jpg" aria-label="View photo 3"><img src="/assets/gallery/bara-03.jpg" alt="Haircut by BARA STUDIOS, photo 3" width="760" height="950" loading="lazy" decoding="async"></button>
+        <figcaption><span>03</span><span>BARA</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile m" style="--c:1;--s:3;--a:center;--y:0;--mc:1;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-04-full.jpg" aria-label="View photo 4"><img src="/assets/gallery/bara-04.jpg" alt="Haircut by BARA STUDIOS, photo 4" width="1000" height="1146" loading="lazy" decoding="async"></button>
+        <figcaption><span>04</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile l" style="--c:4;--s:5;--a:start;--y:0;--mc:1;--ms:6">
+        <button type="button" data-full="/assets/gallery/bara-05-full.jpg" aria-label="View photo 5"><img src="/assets/gallery/bara-05.jpg" alt="Haircut by BARA STUDIOS, photo 5" width="1400" height="1797" loading="lazy" decoding="async"></button>
+        <figcaption><span>05</span><span>BARA</span></figcaption>
+      </figure>
+      <figure class="tile s" style="--c:9;--s:2;--a:end;--y:0;--mc:4;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-06-full.jpg" aria-label="View photo 6"><img src="/assets/gallery/bara-06.jpg" alt="Haircut by BARA STUDIOS, photo 6" width="760" height="1057" loading="lazy" decoding="async"></button>
+        <figcaption><span>06</span><span>STUDIOS</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile s" style="--c:1;--s:2;--a:start;--y:0;--mc:1;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-07-full.jpg" aria-label="View photo 7"><img src="/assets/gallery/bara-07.jpg" alt="Haircut by BARA STUDIOS, photo 7" width="760" height="1181" loading="lazy" decoding="async"></button>
+        <figcaption><span>07</span><span>BARA</span></figcaption>
+      </figure>
+      <figure class="tile l" style="--c:3;--s:5;--a:start;--y:6;--mc:1;--ms:6">
+        <button type="button" data-full="/assets/gallery/bara-08-full.jpg" aria-label="View photo 8"><img src="/assets/gallery/bara-08.jpg" alt="Haircut by BARA STUDIOS, photo 8" width="1400" height="1778" loading="lazy" decoding="async"></button>
+        <figcaption><span>08</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile s" style="--c:9;--s:2;--a:center;--y:0;--mc:4;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-09-full.jpg" aria-label="View photo 9"><img src="/assets/gallery/bara-09.jpg" alt="Haircut by BARA STUDIOS, photo 9" width="760" height="961" loading="lazy" decoding="async"></button>
+        <figcaption><span>09</span><span>BARA</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile m" style="--c:2;--s:4;--a:end;--y:0;--mc:3;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-10-full.jpg" aria-label="View photo 10"><img src="/assets/gallery/bara-10.jpg" alt="Haircut by BARA STUDIOS, photo 10" width="1000" height="1250" loading="lazy" decoding="async"></button>
+        <figcaption><span>10</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile l" style="--c:6;--s:6;--a:start;--y:0;--mc:1;--ms:6">
+        <button type="button" data-full="/assets/gallery/bara-11-full.jpg" aria-label="View photo 11"><img src="/assets/gallery/bara-11.jpg" alt="Haircut by BARA STUDIOS, photo 11" width="1400" height="1750" loading="lazy" decoding="async"></button>
+        <figcaption><span>11</span><span>BARA</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile s" style="--c:1;--s:2;--a:center;--y:0;--mc:1;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-12-full.jpg" aria-label="View photo 12"><img src="/assets/gallery/bara-12.jpg" alt="Haircut by BARA STUDIOS, photo 12" width="760" height="1282" loading="lazy" decoding="async"></button>
+        <figcaption><span>12</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile m" style="--c:4;--s:3;--a:start;--y:6;--mc:1;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-13-full.jpg" aria-label="View photo 13"><img src="/assets/gallery/bara-13.jpg" alt="Haircut by BARA STUDIOS, photo 13" width="1000" height="1670" loading="lazy" decoding="async"></button>
+        <figcaption><span>13</span><span>BARA</span></figcaption>
+      </figure>
+      <figure class="tile l" style="--c:7;--s:5;--a:start;--y:0;--mc:1;--ms:6">
+        <button type="button" data-full="/assets/gallery/bara-14-full.jpg" aria-label="View photo 14"><img src="/assets/gallery/bara-14.jpg" alt="Haircut by BARA STUDIOS, photo 14" width="1400" height="1552" loading="lazy" decoding="async"></button>
+        <figcaption><span>14</span><span>STUDIOS</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile l" style="--c:1;--s:6;--a:start;--y:0;--mc:1;--ms:6">
+        <button type="button" data-full="/assets/gallery/bara-15-full.jpg" aria-label="View photo 15"><img src="/assets/gallery/bara-15.jpg" alt="Haircut by BARA STUDIOS, photo 15" width="1400" height="1750" loading="lazy" decoding="async"></button>
+        <figcaption><span>15</span><span>BARA</span></figcaption>
+      </figure>
+      <figure class="tile m" style="--c:8;--s:4;--a:end;--y:0;--mc:3;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-16-full.jpg" aria-label="View photo 16"><img src="/assets/gallery/bara-16.jpg" alt="Haircut by BARA STUDIOS, photo 16" width="1000" height="1095" loading="lazy" decoding="async"></button>
+        <figcaption><span>16</span><span>STUDIOS</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile m" style="--c:2;--s:3;--a:end;--y:0;--mc:1;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-17-full.jpg" aria-label="View photo 17"><img src="/assets/gallery/bara-17.jpg" alt="Haircut by BARA STUDIOS, photo 17" width="1000" height="1079" loading="lazy" decoding="async"></button>
+        <figcaption><span>17</span><span>BARA</span></figcaption>
+      </figure>
+      <figure class="tile s" style="--c:6;--s:2;--a:center;--y:6;--mc:4;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-18-full.jpg" aria-label="View photo 18"><img src="/assets/gallery/bara-18.jpg" alt="Haircut by BARA STUDIOS, photo 18" width="760" height="950" loading="lazy" decoding="async"></button>
+        <figcaption><span>18</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile m" style="--c:8;--s:3;--a:start;--y:0;--mc:3;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-19-full.jpg" aria-label="View photo 19"><img src="/assets/gallery/bara-19.jpg" alt="Haircut by BARA STUDIOS, photo 19" width="1000" height="1346" loading="lazy" decoding="async"></button>
+        <figcaption><span>19</span><span>BARA</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile l" style="--c:1;--s:6;--a:start;--y:0;--mc:1;--ms:6">
+        <button type="button" data-full="/assets/gallery/bara-20-full.jpg" aria-label="View photo 20"><img src="/assets/gallery/bara-20.jpg" alt="Haircut by BARA STUDIOS, photo 20" width="1400" height="1750" loading="lazy" decoding="async"></button>
+        <figcaption><span>20</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile m" style="--c:7;--s:4;--a:start;--y:0;--mc:1;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-21-full.jpg" aria-label="View photo 21"><img src="/assets/gallery/bara-21.jpg" alt="Haircut by BARA STUDIOS, photo 21" width="1000" height="1333" loading="lazy" decoding="async"></button>
+        <figcaption><span>21</span><span>BARA</span></figcaption>
+      </figure>
+    </div>
+    <div class="band">
+      <figure class="tile s" style="--c:4;--s:3;--a:start;--y:0;--mc:1;--ms:3">
+        <button type="button" data-full="/assets/gallery/bara-22-full.jpg" aria-label="View photo 22"><img src="/assets/gallery/bara-22.jpg" alt="Haircut by BARA STUDIOS, photo 22" width="760" height="950" loading="lazy" decoding="async"></button>
+        <figcaption><span>22</span><span>STUDIOS</span></figcaption>
+      </figure>
+      <figure class="tile m" style="--c:7;--s:4;--a:end;--y:0;--mc:3;--ms:4">
+        <button type="button" data-full="/assets/gallery/bara-23-full.jpg" aria-label="View photo 23"><img src="/assets/gallery/bara-23.jpg" alt="Haircut by BARA STUDIOS, photo 23" width="1000" height="805" loading="lazy" decoding="async"></button>
+        <figcaption><span>23</span><span>BARA</span></figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <div class="lb-bar label">
+      <span>BARA STUDIOS</span>
+      <span class="lb-count"></span>
+      <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-btn lb-nav lb-prev" aria-label="Previous photo">Prev</button>
+      <div class="lb-frame"><img alt=""></div>
+      <button type="button" class="lb-btn lb-nav lb-next" aria-label="Next photo">Next</button>
+    </div>
+    <div class="lb-foot"></div>
+  </dialog>
+
+<script>
+(() => {
+  const tiles = [...document.querySelectorAll('.tile')];
+  const buttons = tiles.map(t => t.querySelector('button'));
+  const dlg = document.querySelector('.lightbox');
+  const img = dlg.querySelector('.lb-frame img');
+  const count = dlg.querySelector('.lb-count');
+  const pad = n => String(n).padStart(2, '0');
+  let current = 0;
+
+  const preload = n => { new Image().src = buttons[(n + buttons.length) % buttons.length].dataset.full; };
+
+  function show(n) {
+    current = (n + buttons.length) % buttons.length;
+    img.classList.remove('ready');
+    img.src = buttons[current].dataset.full;
+    img.alt = buttons[current].querySelector('img').alt;
+    count.textContent = `${pad(current + 1)} / ${pad(buttons.length)}`;
+    preload(current + 1);
+    preload(current - 1);
+  }
+
+  img.addEventListener('load', () => img.classList.add('ready'));
+
+  buttons.forEach((b, n) => b.addEventListener('click', () => {
+    show(n);
+    document.documentElement.style.overflow = 'hidden';
+    dlg.showModal();
+  }));
+
+  dlg.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    buttons[current].focus({ preventScroll: true });
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+  dlg.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.classList.contains('lb-stage') || e.target.classList.contains('lb-foot')) dlg.close();
+  });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'Escape') { e.preventDefault(); dlg.close(); }
+  });
+
+  let startX = null;
+  dlg.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    tiles.forEach(t => io.observe(t));
+  } else {
+    tiles.forEach(t => t.classList.add('in'));
+  }
+})();
+</script>
+</body>
+</html>
