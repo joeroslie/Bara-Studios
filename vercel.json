@@ -1,0 +1,40 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "barastudios.co" }],
+      "destination": "https://thebarahaus.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "barastudios.co" }],
+      "destination": "https://thebarahaus.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.barastudios.co" }],
+      "destination": "https://thebarahaus.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.barastudios.co" }],
+      "destination": "https://thebarahaus.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "bara-studios.vercel.app" }],
+      "destination": "https://thebarahaus.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bara-studios.vercel.app" }],
+      "destination": "https://thebarahaus.com/:path*",
+      "permanent": true
+    }
+  ]
+}
